@@ -9,7 +9,7 @@ namespace API.Controllers
     [EnableCors("DemoPolicy")]
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin,Super")]
+    [Authorize(Roles = "Admin,Super,Doctor")]
     public class RHConnectorController : ControllerBase
     {
         private readonly IRHConnector _rhConnector;

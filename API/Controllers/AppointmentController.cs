@@ -40,19 +40,15 @@ namespace API.Controllers
         [HttpGet("GetAppointmentByPatientId")]
         public IActionResult GetAppointmentByPatientId(int patientId)
         {
-            // Leer claims del token
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             var role = User.FindFirst(ClaimTypes.Role)?.Value;
+            var patientIdClaim = User.FindFirst("PatientId")?.Value;
 
-            // Si no es Admin Y el patientId no coincide con el del token → rechazar
-            if (role != "Admin" && userIdClaim != patientId.ToString())
-            {
+            if (role != "Admin" && role != "Doctor" && patientIdClaim != patientId.ToString())
                 return Unauthorized(new ApiResponse
                 {
                     Result = "error",
                     Message = "Accion no permitida, valores ingresados inconstistentes."
                 });
-            }
 
             var response = new ApiResponse();
             try

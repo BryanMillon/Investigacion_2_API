@@ -1,4 +1,5 @@
-﻿using DataAccess.Dao;
+﻿using DataAccess.Crud;
+using DataAccess.Dao;
 using DataAccess.Mappers.Interfaces;
 using DTO;
 
@@ -53,6 +54,13 @@ namespace DataAccess.Mappers
         public SqlOperation GetUpdateStatement(BaseClass dto)
         {
             throw new NotImplementedException();
+        }
+
+        public SqlOperation GetByUserIdStatement(int userId)
+        {
+            var op = new SqlOperation { ProcedureName = "SP_GET_PATIENT_BY_USERID" };
+            op.AddIntParam("UserId", userId);
+            return op;
         }
     }
 }

@@ -43,6 +43,15 @@ namespace DataAccess.Crud
 
         }
 
+        public int? GetPatientIdByUserId(int userId)
+        {
+            var op = _mapper.GetByUserIdStatement(userId);
+            var rows = _sqlDao.ExecuteProcedureWithQuery(op);
+            if (rows == null || rows.Count == 0) return null;
+            return int.Parse(rows[0]["Id"].ToString()!);
+        }
+
+
         public override List<T> RetrieveById<T>(int pId)
         {
             throw new NotImplementedException();
@@ -52,5 +61,8 @@ namespace DataAccess.Crud
         {
             throw new NotImplementedException();
         }
+
+
+
     }
 }
